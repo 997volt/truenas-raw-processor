@@ -1,0 +1,24 @@
+# TrueNAS SCALE custom app for truenas-raw-processor.
+# Apps -> Discover Apps -> Custom App -> ... -> Install via YAML (25.04+).
+# Replace the host path, image owner and UID:GID before installing.
+# The UID:GID must be the user that owns the dataset and that you use over SMB.
+services:
+  raw-processor:
+    image: ghcr.io/997volt/truenas-raw-processor:latest
+    # Pin the renderer version instead of latest for reproducible output:
+    # image: ghcr.io/997volt/truenas-raw-processor:rawtherapee-5.13
+    container_name: raw-processor
+    restart: unless-stopped
+    user: "1000:1000"
+    volumes:
+      - /mnt/YOURPOOL/photos/raw-workflow:/data
+    environment:
+      - POLL_INTERVAL=15
+      - STABLE_POLLS=2
+      - JPEG_QUALITY=92
+      - TIMEOUT_SECONDS=900
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 8G

@@ -1,0 +1,7 @@
+# Local test scratch / test data
+.scratch-*/
+data/
+*.ARW
+
+# Editor / OS noise
+.DS_Store
